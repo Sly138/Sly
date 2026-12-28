@@ -1,49 +1,86 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pile ou Face de Sly – Lancer une pièce en ligne</title><link rel="canonical" href="https://sly138.github.io/Sly/"><meta name="description" content="Lancez une pièce virtuelle gratuitement et comptez les piles et les faces avec Pile ou Face de Sly."><meta name="theme-color" content="#191632">
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pile ou Face de Sly – Lancer une pièce en ligne</title><link rel="canonical" href="https://sly138.github.io/Sly/"><meta name="description" content="Lancez une pièce virtuelle gratuitement et comptez les piles et les faces avec Pile ou Face de Sly."><meta name="theme-color" content="#071c1d">
 <meta property="og:title" content="Pile ou Face de Sly">
 <meta property="og:description" content="Un tirage rapide ou une manche en deux points gagnants.">
 <meta property="og:url" content="https://sly138.github.io/Sly/">
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#352959,#17152d 65%);color:#fff;text-align:center;font:17px/1.5 system-ui,sans-serif}
-main{width:min(94%,680px);margin:auto;padding:clamp(20px,5vh,56px) 6px}
-h1{font-size:clamp(29px,8vw,56px);line-height:1.1;letter-spacing:-.05em;margin:0 0 10px;text-wrap:balance}
-p{margin:8px auto;color:#ded9f3}output{display:grid;place-items:center;margin:26px auto 34px;background:linear-gradient(135deg,#fff3ad,#ffcb4b 65%,#efa12a);color:#442607;width:clamp(128px,23vh,182px);aspect-ratio:1;border:8px double #b36a12;border-radius:50%;box-shadow:0 8px #ae6410,0 16px 38px #100e24;font:bold 40px Georgia}
-button,summary,select{cursor:pointer;font:inherit;min-height:44px}
-select{color:white;background:#2c254c;padding:6px 12px;border:1px solid #8277a9;border-radius:12px}
-button{border:none;background:none;color:#e3defb;text-decoration:underline;font-size:15px}
-#toss{font:bold 18px system-ui;color:#191632;background:#c9b8ff;border-radius:45px;padding:16px 32px;text-decoration:none}
-#toss:hover{background:#e2d9ff}:focus-visible{outline:3px solid #ffdc72;outline-offset:4px}
-#score{font-weight:700;font-variant-numeric:tabular-nums}#history{font-size:14px;min-height:22px}
-section{text-align:left;margin:24px auto 0;max-width:530px}summary{padding:12px 0;font-weight:600}details{border-top:1px solid #494264}details p{font-size:16px;padding-bottom:12px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#174642,transparent 58%),#071c1d;color:#f6faf3;font:16px/1.45 system-ui,sans-serif;text-align:center}
+main{width:min(92%,460px);margin:auto;padding:clamp(16px,4svh,48px) 0 42px}
+h1{font-size:clamp(34px,10vw,54px);line-height:1;letter-spacing:-.06em;margin:0}
+em{font:italic 0.8em Georgia;color:#ffda87}
+p{color:#bdd4cf;margin:10px 0 18px;font-size:15px}
+button,summary{cursor:pointer;font:inherit;color:inherit;min-height:44px}
+button{background:none;border:0;border-radius:16px;font-weight:650;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffdb82;outline-offset:3px}
+nav{display:flex;padding:4px;background:#04141488;border:1px solid #ffffff24;border-radius:18px}
+nav button{flex:1;font-size:14px;padding:4px;color:#bed3cc}
+[aria-pressed=true]{background:#305851;color:white;box-shadow:0 2px 6px #0003}
+.stage{display:grid;place-items:center;position:relative;isolation:isolate;height:clamp(184px,31svh,302px);perspective:850px}
+.stage:before,.stage:after{content:'';position:absolute;height:86%;aspect-ratio:1;border:1px solid #a2f9ce24;border-radius:50%;z-index:-1}
+.stage:after{height:99%;border-style:dashed;opacity:.65}
+output{height:70%;aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:50%;border:3px solid #ffe6a4;background:linear-gradient(130deg,#ffdf88,#fff3bc 28%,#efad3f 67%,#ffda79);box-shadow:inset 0 0 0 4px #b97727, inset 0 0 0 7px #ffe79d,0 6px #a56419,0 18px 26px #0006;color:#663912;font:900 clamp(32px,6svh,58px) Georgia;letter-spacing:-.05em;text-shadow:0 2px #fff3bc}
+output:before{content:'';position:absolute;inset:8%;border:2px dashed #aa6b23aa;border-radius:50%}
+output:after{content:'✦';position:absolute;bottom:11%;font-size:16px}
+output[data-side=Face]{filter:grayscale(1)}
+#toss{width:100%;background:#a2f6c7;color:#092922;font-size:19px;padding:15px;box-shadow:0 4px #56ad89}
+#toss:hover{background:#c2ffdb}#toss:active{transform:translateY(3px);box-shadow:none}
+#score{display:flex;align-items:center;gap:14px;margin-top:22px;font-weight:600}
+b{font-size:26px;font-variant-numeric:tabular-nums}
+#track{flex:1;background:#dae6ec;height:7px;border-radius:8px;overflow:hidden}
+#bar{display:block;height:100%;background:#ffc75a}
+#win{color:#ffdc89;font-weight:bold}
+#history{min-height:24px;margin:6px 0;font-size:14px}
+#reset{color:#bfdbd3;font-size:14px}
+section{text-align:left;margin-top:16px}
+details{border-top:1px solid #ffffff26}
+summary{padding:14px 0;font-weight:600;font-size:15px}
 </style><body><main>
-<h1>Pile ou Face de Sly</h1>
+<h1>Pile ou Face <em>de Sly</em></h1>
 <p>Choisis ton côté, puis lance la pièce.</p>
-<select aria-label="Mode de jeu"><option>Tirage libre</option><option>Deux points gagnants</option></select>
-<output aria-label="Résultat du lancer">?</output>
+<nav aria-label="Mode de jeu"><button id="free" aria-pressed="true">Tirage libre</button><button id="duel" aria-pressed="false">Duel · 2 points</button></nav>
+<div class="stage"><output aria-label="Résultat du lancer">✦</output></div>
 <button id="toss">Lancer la pièce</button>
-<p id="score" role="status"></p><p id="history"></p>
-<button id="reset">Remettre à zéro</button>
+<div role="status"><div id="score">Pile <b id="p">0</b><span id="track"><span id="bar"></span></span><b id="f">0</b> Face</div><div id="win"></div></div>
+<p id="history"></p>
+<button id="reset">↺ Remettre à zéro</button>
 <section aria-label="Questions fréquentes">
-<details><summary>Comment jouer à deux ?</summary><p>Choisissez chacun un côté et sélectionnez « Deux points gagnants ». Le premier côté qui sort deux fois gagne la manche. En cas d’égalité après deux lancers, le troisième vous départage.</p></details>
+<details><summary>Comment jouer à deux ?</summary><p>Choisissez chacun un côté et sélectionnez « Duel · 2 points ». Le premier côté qui sort deux fois gagne la manche. En cas d’égalité après deux lancers, le troisième vous départage.</p></details>
 <details><summary>Quelle est la probabilité de tomber sur pile ?</summary><p>À chaque lancer, pile et face ont chacun une chance sur deux. Même après trois piles de suite, la probabilité d’obtenir face au lancer suivant reste de 50 %.</p></details>
 <details><summary>Comment fonctionne la pièce virtuelle ?</summary><p>Ton navigateur tire un nombre au hasard à chaque clic. Un nombre inférieur à 0,5 donne pile, sinon il donne face. Le score reste dans cet onglet et s’efface si tu recharges la page ou changes de mode.</p></details>
 </section></main>
 <script>
-const el=s=>document.querySelector(s),coin=el('output'),play=el('#toss'),mode=el('select');
-let p,f,last,finished;
+const el=s=>document.querySelector(s),coin=el('output'),play=el('#toss');
+let p,f,last,finished,duel=false,animation;
 function draw(){
- finished=mode.selectedIndex===1&&Math.max(p,f)>=2;
- el('#score').textContent=(finished?(p>f?'Pile gagne ! ':'Face gagne ! '):'')+p+' pile'+(p>1?'s':'')+' · '+f+' face'+(f>1?'s':'');
- el('#history').textContent=last.length?'Derniers lancers : '+last.join(' · '):'';
+ finished=duel&&Math.max(p,f)>=2;
+ el('#p').textContent=p;
+ el('#f').textContent=f;
+ el('#bar').style.width=(p+f?100*p/(p+f):50)+'%';
+ el('#win').textContent=finished?(p>f?'Pile gagne !':'Face gagne !'):'';
+ el('#history').textContent=last.length?'Derniers lancers : '+last.join(' · '):'Aucun lancer';
  play.textContent=finished?'Nouvelle manche':'Lancer la pièce';
 }
-function reset(){p=f=0;last=[];coin.textContent='?';draw()}
+function reset(){
+ animation?.cancel();p=f=0;last=[];coin.textContent='✦';coin.dataset.side='';draw()
+}
+function choose(next){
+ if(duel===next)return;
+ duel=next;
+ el('#free').setAttribute('aria-pressed',!duel);
+ el('#duel').setAttribute('aria-pressed',duel);
+ reset()
+}
+el('#free').onclick=()=>choose(false);
+el('#duel').onclick=()=>choose(true);
 play.onclick=()=>{
  if(finished){reset();return}
+ animation?.cancel();
  const pile=Math.random()<.5;
  if(pile)p++;else f++;
- coin.textContent=pile?'Pile':'Face';
+ coin.textContent=coin.dataset.side=pile?'Pile':'Face';
  last.push(pile?'P':'F');last=last.slice(-6);draw();
- if(coin.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)coin.animate([{transform:'rotateX(360deg)'},{transform:'none'}],350)
+ if(coin.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ animation=coin.animate([{transform:'rotateX(0deg)'},{transform:'translateY(-13%) rotateX(360deg)'},{transform:'rotateX(720deg)'}],{duration:570,easing:'ease-out'})
 };
-el('#reset').onclick=mode.onchange=reset;reset();
+el('#reset').onclick=reset;reset();
 </script></body></html>
