@@ -1,86 +1,110 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pile ou Face de Sly – Lancer une pièce en ligne</title><link rel="canonical" href="https://sly138.github.io/Sly/"><meta name="description" content="Lancez une pièce virtuelle gratuitement et comptez les piles et les faces avec Pile ou Face de Sly."><meta name="theme-color" content="#071c1d">
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pile ou Face de Sly – Lancer une pièce en ligne</title><link rel="canonical" href="https://sly138.github.io/Sly/"><meta name="description" content="Lancez une pièce virtuelle gratuitement et comptez les piles et les faces avec Pile ou Face de Sly."><meta name="theme-color" content="#080f20">
 <meta property="og:title" content="Pile ou Face de Sly">
 <meta property="og:description" content="Un tirage rapide ou une manche en deux points gagnants.">
 <meta property="og:url" content="https://sly138.github.io/Sly/">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#174642,transparent 58%),#071c1d;color:#f6faf3;font:16px/1.45 system-ui,sans-serif;text-align:center}
-main{width:min(92%,460px);margin:auto;padding:clamp(16px,4svh,48px) 0 42px}
-h1{font-size:clamp(34px,10vw,54px);line-height:1;letter-spacing:-.06em;margin:0}
-em{font:italic 0.8em Georgia;color:#ffda87}
-p{color:#bdd4cf;margin:10px 0 18px;font-size:15px}
-button,summary{cursor:pointer;font:inherit;color:inherit;min-height:44px}
-button{background:none;border:0;border-radius:16px;font-weight:650;touch-action:manipulation}
-:focus-visible{outline:3px solid #ffdb82;outline-offset:3px}
-nav{display:flex;padding:4px;background:#04141488;border:1px solid #ffffff24;border-radius:18px}
-nav button{flex:1;font-size:14px;padding:4px;color:#bed3cc}
-[aria-pressed=true]{background:#305851;color:white;box-shadow:0 2px 6px #0003}
-.stage{display:grid;place-items:center;position:relative;isolation:isolate;height:clamp(184px,31svh,302px);perspective:850px}
-.stage:before,.stage:after{content:'';position:absolute;height:86%;aspect-ratio:1;border:1px solid #a2f9ce24;border-radius:50%;z-index:-1}
-.stage:after{height:99%;border-style:dashed;opacity:.65}
-output{height:70%;aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:50%;border:3px solid #ffe6a4;background:linear-gradient(130deg,#ffdf88,#fff3bc 28%,#efad3f 67%,#ffda79);box-shadow:inset 0 0 0 4px #b97727, inset 0 0 0 7px #ffe79d,0 6px #a56419,0 18px 26px #0006;color:#663912;font:900 clamp(32px,6svh,58px) Georgia;letter-spacing:-.05em;text-shadow:0 2px #fff3bc}
-output:before{content:'';position:absolute;inset:8%;border:2px dashed #aa6b23aa;border-radius:50%}
-output:after{content:'✦';position:absolute;bottom:11%;font-size:16px}
-output[data-side=Face]{filter:grayscale(1)}
-#toss{width:100%;background:#a2f6c7;color:#092922;font-size:19px;padding:15px;box-shadow:0 4px #56ad89}
-#toss:hover{background:#c2ffdb}#toss:active{transform:translateY(3px);box-shadow:none}
-#score{display:flex;align-items:center;gap:14px;margin-top:22px;font-weight:600}
-b{font-size:26px;font-variant-numeric:tabular-nums}
-#track{flex:1;background:#dae6ec;height:7px;border-radius:8px;overflow:hidden}
-#bar{display:block;height:100%;background:#ffc75a}
-#win{color:#ffdc89;font-weight:bold}
-#history{min-height:24px;margin:6px 0;font-size:14px}
-#reset{color:#bfdbd3;font-size:14px}
-section{text-align:left;margin-top:16px}
-details{border-top:1px solid #ffffff26}
-summary{padding:14px 0;font-weight:600;font-size:15px}
+body{overflow-x:clip;margin:0;color:#fffbef;background:radial-gradient(ellipse at 50% 32%,#1e3453,transparent 58%),#080f20;min-height:100vh;text-align:center;font:16px/1.45 system-ui,sans-serif}
+main{width:min(90%,420px);margin:auto;padding:clamp(16px,4svh,48px) 0 42px}
+h1{font:normal clamp(39px,11vw,57px)/1.1 Georgia,serif;letter-spacing:-.05em;margin:0 0 18px}
+em{color:#ffd590;font-size:.72em}
+button,summary{cursor:pointer;min-height:44px;font:inherit;color:inherit;touch-action:manipulation}
+button{border:none;background:none;border-radius:32px;font-size:14px;font-weight:600}
+:focus-visible{outline:3px solid #ffc96e;outline-offset:3px}
+nav{display:flex;padding:4px;background:#060c1b96;border:1px solid #ffffff24;border-radius:32px}
+nav button{flex:1;padding:2px;color:#bfccdf}
+[aria-pressed=true]{background:#293b56;box-shadow:inset 0 1px #ffffff30;color:white}
+.stage{display:grid;place-items:center;height:clamp(192px,34svh,320px);position:relative;perspective:900px}
+.sky{position:absolute;height:97%;width:110%;pointer-events:none}
+#coin{width:min(60%,23svh,218px);min-width:134px;aspect-ratio:1;position:relative;transform-style:preserve-3d;will-change:transform}
+#coin>*{position:absolute;inset:0;border-radius:100%}
+#coin i{background:repeating-linear-gradient(90deg,#80441a,#ffce7b 2px,#985220 4px)}
+.side{transform:translateZ(4px);backface-visibility:hidden;background:linear-gradient(125deg,#ae5d21,#fff3bc 28%,#cd7d26 58%,#ffe8a0 82%,#99561b);padding:3%;box-shadow:inset 0 0 0 2px #fff3bd,inset 0 0 0 4px #a76122}
+.side:last-child{transform:rotateX(180deg) translateZ(4px);filter:grayscale(1) brightness(1.05)}
+.side svg{width:100%;height:100%;display:block;border-radius:100%;color:#783d0e;background:linear-gradient(145deg,#ffd079,#fff0b1 31%,#f0a641 72%,#ffda88);box-shadow:0 1px #fff2c2,inset 1px 2px 6px #7e400d}
+.shadow{position:absolute;width:43%;height:9%;bottom:6%;background:radial-gradient(ellipse,#0009,transparent 68%)}
+#score{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#d4dfef;margin:0 0 17px}
+#score span{display:grid;width:22%;gap:2px}
+b{font:normal 30px Georgia;color:#ffdb97}
+#f{color:#e0eaff}
+output{min-height:55px;display:grid;align-content:center;width:56%;border-inline:1px solid #ffffff28;font-size:14px}
+strong{display:block;color:white;font:normal 24px Georgia}
+#toss{font-size:18px;background:linear-gradient(105deg,#ffdf9a,#fff0c3 48%,#ffc871);width:100%;color:#231908;padding:16px;box-shadow:0 3px #aa6d2b,0 8px 26px #e79d261a}
+#toss:hover{filter:brightness(1.07)}
+#toss:active{transform:translateY(2px);box-shadow:none}
+#history{display:flex;gap:8px;align-items:center;justify-content:center;height:32px;margin:22px 0 3px;color:#bbc8dc;font-size:14px}
+#history span{border-radius:100%;background:#ffda90;color:#32230c;font:bold 15px/28px Georgia;width:28px}
+#history .F{background:#d6e2f5;color:#18263c}
+#reset{color:#c6d1e4}
+section{text-align:left;margin-top:18px;color:#d9e3f2;font-size:15px}
+details{border-top:1px solid #ffffff24}
+summary{padding:15px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right;color:#ffd88c}
+details[open] summary:after{content:'−'}
+details p{color:#bccbe1;margin:0 0 16px}
+@media(max-height:700px){main{padding-top:12px}h1{font-size:36px;margin-bottom:10px}#history{margin-top:13px}}
 </style><body><main>
 <h1>Pile ou Face <em>de Sly</em></h1>
-<p>Choisis ton côté, puis lance la pièce.</p>
 <nav aria-label="Mode de jeu"><button id="free" aria-pressed="true">Tirage libre</button><button id="duel" aria-pressed="false">Duel · 2 points</button></nav>
-<div class="stage"><output aria-label="Résultat du lancer">✦</output></div>
+<div class="stage" aria-hidden="true">
+<svg class="sky" viewBox="0 0 400 300" fill="none" stroke="#fddca0" stroke-width=".7">
+<g opacity=".32"><circle cx="200" cy="150" r="127"/><circle cx="200" cy="150" r="139" stroke-dasharray="1 7"/><ellipse cx="200" cy="150" rx="190" ry="76" transform="rotate(-19 200 150)"/></g>
+<g fill="#ffdd99"><path id="star" d="M0 -9Q1 -1 7 0Q1 1 0 9Q-1 1 -7 0Q-1 -1 0 -9" transform="translate(57 94)"/><use href="#star" x="278" y="115"/><use href="#star" x="241" y="-35"/><circle cx="90" cy="238" r="3"/><circle cx="365" cy="65" r="2"/><circle cx="33" cy="184" r="1.5"/></g></svg>
+<div class="shadow"></div><div id="coin"></div></div>
+<div id="score"><span>Pile<b id="p">0</b></span><output aria-live="polite"></output><span>Face<b id="f">0</b></span></div>
 <button id="toss">Lancer la pièce</button>
-<div role="status"><div id="score">Pile <b id="p">0</b><span id="track"><span id="bar"></span></span><b id="f">0</b> Face</div><div id="win"></div></div>
-<p id="history"></p>
-<button id="reset">↺ Remettre à zéro</button>
+<div id="history"></div>
+<button id="reset">↺ &nbsp;Remettre à zéro</button>
 <section aria-label="Questions fréquentes">
 <details><summary>Comment jouer à deux ?</summary><p>Choisissez chacun un côté et sélectionnez « Duel · 2 points ». Le premier côté qui sort deux fois gagne la manche. En cas d’égalité après deux lancers, le troisième vous départage.</p></details>
 <details><summary>Quelle est la probabilité de tomber sur pile ?</summary><p>À chaque lancer, pile et face ont chacun une chance sur deux. Même après trois piles de suite, la probabilité d’obtenir face au lancer suivant reste de 50 %.</p></details>
 <details><summary>Comment fonctionne la pièce virtuelle ?</summary><p>Ton navigateur tire un nombre au hasard à chaque clic. Un nombre inférieur à 0,5 donne pile, sinon il donne face. Le score reste dans cet onglet et s’efface si tu recharges la page ou changes de mode.</p></details>
 </section></main>
 <script>
-const el=s=>document.querySelector(s),coin=el('output'),play=el('#toss');
-let p,f,last,finished,duel=false,animation;
+const el=s=>document.querySelector(s),coin=el('#coin'),play=el('#toss');
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*360/n,i)).join('');
+function medal(moon){
+ const icon=moon?'<path d="M12 -43A45 45 0 1 0 43 14A37 37 0 0 1 12 -43Z"/><path d="M24 -30Q25 -15 37 -14Q25 -13 24 2Q23 -13 11 -14Q23 -15 24 -30"/>':
+ repeat(24,(a,i)=>'<path transform="rotate('+a+')" d="M-3 -28L0 -'+(i%2?40:51)+'L3 -28Z"/>')+'<circle r="24"/><circle r="21" fill="none" stroke="#ffd679"/>';
+ return '<div class="side"><svg viewBox="-100 -100 200 200" fill="currentColor"><g fill="none" stroke="currentColor"><circle r="94" stroke-width="4" stroke-dasharray="1 3"/><circle r="88"/><circle r="62"/><circle r="59" stroke="#fff1bc"/></g><g text-anchor="middle" font-family="Georgia,serif" font-weight="bold"><text y="-68" font-size="16" letter-spacing="3">SLY</text><text y="81" font-size="17" letter-spacing="2">'+(moon?'FACE':'PILE')+'</text></g>'+repeat(12,(a,i)=>i%6===0?'':'<path transform="rotate('+a+')" d="M0 -80L2 -75L6 -74L2 -73L0 -68L-2 -73L-6 -74L-2 -75Z"/>')+'<g id="'+(moon?'moon':'sun')+'">'+icon+'</g></svg></div>'
+}
+coin.innerHTML=repeat(7,(_,i)=>'<i style="transform:translateZ('+(i-3)+'px)"></i>')+medal(false)+medal(true);
+let p,f,last,finished,duel=false,animation,side;
 function draw(){
  finished=duel&&Math.max(p,f)>=2;
- el('#p').textContent=p;
- el('#f').textContent=f;
- el('#bar').style.width=(p+f?100*p/(p+f):50)+'%';
- el('#win').textContent=finished?(p>f?'Pile gagne !':'Face gagne !'):'';
- el('#history').textContent=last.length?'Derniers lancers : '+last.join(' · '):'Aucun lancer';
+ el('#p').textContent=p;el('#f').textContent=f;
+ const result=side?'Face':'Pile';
+ el('output').innerHTML=last.length?'<strong>'+result+(finished?' gagne !':'')+'</strong>'+(finished?'Fin du duel':'Lancer n° '+(p+f)):(duel?'Premier à 2 points':'Choisis ton côté');
+ el('#history').innerHTML=last.length?last.map(x=>'<span class="'+x+'" aria-label="'+(x==='P'?'Pile':'Face')+'">'+x+'</span>').join(''):'Tes derniers lancers apparaîtront ici';
  play.textContent=finished?'Nouvelle manche':'Lancer la pièce';
 }
 function reset(){
- animation?.cancel();p=f=0;last=[];coin.textContent='✦';coin.dataset.side='';draw()
+ animation?.cancel();animation=null;p=f=side=0;last=[];coin.style.transform='none';draw()
 }
 function choose(next){
  if(duel===next)return;
  duel=next;
  el('#free').setAttribute('aria-pressed',!duel);
- el('#duel').setAttribute('aria-pressed',duel);
- reset()
+ el('#duel').setAttribute('aria-pressed',duel);reset()
 }
 el('#free').onclick=()=>choose(false);
 el('#duel').onclick=()=>choose(true);
 play.onclick=()=>{
+ if(animation)return;
  if(finished){reset();return}
- animation?.cancel();
- const pile=Math.random()<.5;
- if(pile)p++;else f++;
- coin.textContent=coin.dataset.side=pile?'Pile':'Face';
- last.push(pile?'P':'F');last=last.slice(-6);draw();
- if(coin.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
- animation=coin.animate([{transform:'rotateX(0deg)'},{transform:'translateY(-13%) rotateX(360deg)'},{transform:'rotateX(720deg)'}],{duration:570,easing:'ease-out'})
+ const next=Math.random()<.5?0:1;
+ function land(){
+  animation=null;side=next;coin.style.transform='rotateX('+side*180+'deg)';
+  if(side)f++;else p++;
+  last.push(side?'F':'P');last=last.slice(-8);draw()
+ }
+ if(!coin.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){land();return}
+ const start=side*180,turn=side===next?360:540;
+ const pose=(t,y)=>({transform:'translateY('+y+'%) rotateX('+(start+t*turn)+'deg)'});
+ animation=coin.animate([pose(0,0),pose(.5,-8),pose(1,0)],{duration:turn===360?350:435,easing:'cubic-bezier(.22,.38,.48,1)'});
+ const current=animation;
+ animation.onfinish=()=>{if(current===animation)land()};
 };
 el('#reset').onclick=reset;reset();
 </script></body></html>
