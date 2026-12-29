@@ -2,6 +2,8 @@
 <meta property="og:title" content="Pile ou Face de Sly">
 <meta property="og:description" content="Un tirage rapide ou une manche en deux points gagnants.">
 <meta property="og:url" content="https://sly138.github.io/Sly/">
+<link rel="icon" type="image/svg+xml" href="/Sly/sly-coin.svg">
+<meta property="og:site_name" content="Pile ou Face de Sly">
 <style>
 *{box-sizing:border-box}
 body{overflow-x:clip;margin:0;color:#fffbef;background:radial-gradient(ellipse at 50% 32%,#1e3453,transparent 58%),#080f20;min-height:100vh;text-align:center;font:16px/1.45 system-ui,sans-serif}
@@ -52,8 +54,11 @@ summary:after{content:'+';float:right;color:#ffd88c}
 details[open] summary:after{content:'−'}
 details p{color:#bccbe1;margin:0 0 16px}
 @media(max-height:700px){main{padding-top:12px}h1{font-size:36px;margin-bottom:10px}#history{margin-top:13px}}
+h1{display:flex;align-items:center;justify-content:center;gap:.22em;font-size:clamp(28px,9vw,49px)}
+h1 img{width:1.04em;height:auto;filter:drop-shadow(0 3px 8px #0005)}
+h1 em{white-space:nowrap}
 </style><body><main>
-<h1>Pile ou Face <em>de Sly</em></h1>
+<h1><img src="/Sly/sly-coin.svg" width="48" height="48" alt="">Pile ou Face <em>de Sly</em></h1>
 <nav aria-label="Mode de jeu"><button id="free" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12C9 8 8 7 6 7a5 5 0 0 0 0 10c4 0 8-10 12-10a5 5 0 0 1 0 10c-2 0-3-1-6-5"/></svg>Tirage libre</button><button id="duel" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v5a6 6 0 0 1-12 0zM6 6H2q0 6 5 6M18 6h4q0 6-5 6M12 15v5M8 20h8"/></svg>Duel · 2 points</button></nav>
 <div class="stage" aria-hidden="true">
 <svg class="sky" viewBox="0 0 400 300" fill="none" stroke="#fddca0" stroke-width=".7">
